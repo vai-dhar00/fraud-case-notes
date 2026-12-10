@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and model artifacts: rebuild them, don't commit them
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+artifacts/
+
+# Secrets: never commit these
+.env
+kaggle.json
+
+# Mac / editors
+.DS_Store
+.vscode/
+.idea/
