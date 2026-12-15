@@ -1,0 +1,12 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+lightgbm
+shap
+matplotlib
+jupyter
+ipykernel
+pytest
+python-dotenv
+kaggle
