@@ -17,8 +17,19 @@ def main() -> None:
     import lightgbm  # noqa: F401  # a real import catches the libomp problem
 
     for name in ["fraudTrain.csv", "fraudTest.csv"]:
-        df = pd.read_csv(RAW_DIR / name, usecols=["is_fraud"])
+        df = pd.read_csv(
+            RAW_DIR / name,
+            usecols=["trans_date_trans_time", "is_fraud"],
+            parse_dates=["trans_date_trans_time"],
+        )
+        fraud_rate = df["is_fraud"].mean()
+        first = df["trans_date_trans_time"].min()
+        last = df["trans_date_trans_time"].max()
+
         print(f"\n{name}: {len(df):,} rows")
+        print(f"  fraud rate:        {fraud_rate:.3%}")
+        print(f"  first transaction: {first}")
+        print(f"  last transaction:  {last}")
 
 
 if __name__ == "__main__":
